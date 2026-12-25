@@ -1,0 +1,88 @@
+@import '@fontsource-variable/nunito-sans/index.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-paper font-sans text-[15px] leading-normal text-ink antialiased;
+    font-variant-numeric: tabular-nums;
+    /* A long unbroken name or word wraps; it never pushes the page sideways. */
+    overflow-wrap: anywhere;
+  }
+  button,
+  a,
+  label,
+  legend {
+    /* Same wrapping, but ordinary button words keep their full width. */
+    overflow-wrap: break-word;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 3px solid #1b7f86;
+    outline-offset: 2px;
+  }
+  dialog::backdrop {
+    background: rgb(23 50 58 / 0.4);
+  }
+}
+
+@layer components {
+  .field {
+    @apply min-h-[44px] w-full rounded-xl border border-[#a9bbbb] bg-white px-3 py-2 text-[15px] text-ink placeholder:text-muted;
+  }
+  textarea.field {
+    @apply leading-relaxed;
+    resize: vertical;
+  }
+  select.field {
+    @apply pr-8;
+  }
+  .card {
+    @apply rounded-2xl border border-line bg-white;
+  }
+}
+
+.pop-in {
+  animation: pop-in 0.18s ease-out;
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pop-in {
+    animation: none;
+  }
+}
+
+@media print {
+  html,
+  body {
+    height: 100%;
+    overflow: hidden;
+  }
+  body * {
+    visibility: hidden;
+  }
+  .print-area,
+  .print-area * {
+    visibility: visible;
+  }
+  .print-area {
+    position: fixed;
+    inset: 0;
+    padding: 12mm;
+    border: 0;
+    background: white;
+  }
+}
